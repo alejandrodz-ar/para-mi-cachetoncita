@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💕 2 Meses Contigo, Day</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Georgia', 'Times New Roman', serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 50%, #ffdde1 100%);
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Corazones animados de fondo */
+        .corazon {
+            position: fixed;
+            top: -50px;
+            font-size: 25px;
+            color: #ff4d6d;
+            text-shadow: 0 0 10px rgba(255, 77, 109, 0.4);
+            animation: caer linear infinite;
+            z-index: 1;
+            opacity: 0.6;
+        }
+
+        @keyframes caer {
+            0% { transform: translateY(-10vh) rotate(0deg); }
+            100% { transform: translateY(105vh) rotate(360deg); }
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 30px 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Portada */
+        .portada {
+            text-align: center;
+            padding: 60px 20px;
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 40px rgba(255, 77, 109, 0.25);
+            animation: aparecer 1.5s ease-out;
+            border: 3px solid #ffb3c1;
+        }
+
+        @keyframes aparecer {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .portada h1 {
+            font-size: 2.8em;
+            color: #c9184a;
+            margin-bottom: 15px;
+        }
+
+        .portada p {
+            font-size: 1.2em;
+            color: #a4133c;
+            font-style: italic;
+        }
+
+        .corazon-grande {
+            font-size: 4em;
+            margin: 20px 0;
+            animation: latir 1s ease-in-out infinite alternate;
+        }
+
+        @keyframes latir {
+            from { transform: scale(1); }
+            to { transform: scale(1.2); }
+        }
+
+        /* Contador */
+        .contador {
+            background: rgba(255, 255, 255, 0.85);
+            padding: 35px;
+            border-radius: 25px;
+            text-align: center;
+            margin-bottom: 40px;
+            box-shadow: 0 8px 30px rgba(255, 77, 109, 0.2);
+            border: 3px solid #ffccd5;
+        }
+
+        .contador h2 {
+            color: #c9184a;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+        }
+
+        .tiempo {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .bloque-tiempo {
+            background: linear-gradient(180deg, #ff758f, #ff4d6d);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 15px;
+            min-width: 90px;
+            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.35);
+        }
+
+        .bloque-tiempo span {
+            display: block;
+        }
+
+        .numero {
+            font-size: 2em;
+            font-weight: bold;
+        }
+
+        .etiqueta {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+
+        /* Secciones generales */
+        .seccion {
+            background: rgba(255, 255, 255, 0.85);
+            padding: 35px;
+            border-radius: 25px;
+            margin-bottom: 40px;
+            box-shadow: 0 8px 30px rgba(255, 77, 109, 0.18);
+            border-left: 5px solid #ff4d6d;
+            line-height: 1.8;
+        }
+
+        .seccion h2 {
+            color: #c9184a;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 1.6em;
+        }
+
+        .carta {
+            font-size: 1.1em;
+            color: #590d22;
+            text-align: justify;
+        }
+
+        .carta .firma {
+            text-align: right;
+            margin-top: 25px;
+            font-style: italic;
+            font-weight: bold;
+        }
+
+        /* Lista de razones */
+        .razones {
+            list-style: none;
+            padding: 0;
+        }
+
+        .razones li {
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            background: #fff0f3;
+            border-radius: 12px;
+            color: #590d22;
+            font-size: 1.05em;
+            transition: all 0.3s ease;
+        }
+
+        .razones li:hover {
+            background: #ffccd5;
+            transform: translateX(8px);
+        }
+
+        .razones li::before {
+            content: "💕";
+            margin-right: 10px;
+        }
+
+        /* Botón de canción */
+        .cancion {
+            text-align: center;
+        }
+
+        .boton-cancion {
+            display: inline-block;
+            background: linear-gradient(90deg, #c9184a, #ff4d6d);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1.2em;
+            margin-top: 15px;
+            box-shadow: 0 6px 20px rgba(201, 24, 74, 0.35);
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .boton-cancion:hover {
+            transform: scale(1.08);
+            box-shadow: 0 8px 25px rgba(201, 24, 74, 0.45);
+        }
+
+        .nota-cancion {
+            margin-top: 12px;
+            color: #a4133c;
+            font-style: italic;
+        }
+
+        /* Mensaje final sorpresa */
+        .sorpresa {
+            background: linear-gradient(135deg, #ff758f, #ff4d6d, #c9184a);
+            color: white;
+            padding: 40px;
+            border-radius: 30px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(201, 24, 74, 0.4);
+            animation: resaltar 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes resaltar {
+            from { box-shadow: 0 10px 40px rgba(201, 24, 74, 0.35); }
+            to { box-shadow: 0 10px 40px rgba(201, 24, 74, 0.6), 0 0 60px rgba(255, 117, 143, 0.4); }
+        }
+
+        .sorpresa h2 {
+            color: white;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+        }
+
+        .sorpresa p {
+            font-size: 1.15em;
+            line-height: 1.8;
+        }
+
+        .emoji-grande {
+            font-size: 3em;
+            margin: 20px 0;
+        }
+
+        /* Responsividad */
+        @media (max-width: 600px) {
+            .portada h1 { font-size: 2em; }
+            .seccion, .contador, .portada, .sorpresa { padding: 25px 18px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Corazones animados de fondo -->
+    <script>
+        function crearCorazon() {
+            const corazon = document.createElement('div');
+            corazon.classList.add('corazon');
+            corazon.innerHTML = '❤️';
+            corazon.style.left = Math.random() * 100 + 'vw';
+            corazon.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            corazon.style.fontSize = (Math.random() * 15 + 15) + 'px';
+            document.body.appendChild(corazon);
+            setTimeout(() => corazon.remove(), 7000);
+        }
+        setInterval(crearCorazon, 400);
+    </script>
+
+    <div class="container">
+
+        <!-- Portada -->
+        <section class="portada">
+            <h1>💕 2 meses contigo, Day 💕</h1>
+            <div class="corazon-grande">❤️</div>
+            <p>"A distancia, pero siempre unidos por el corazón"</p>
+            <p style="margin-top: 15px; font-size: 1em;">Desde el 27 de junio de 2026 ✨</p>
+        </section>
+
+        <!-- Contador de tiempo -->
+        <section class="contador">
+            <h2>📅 Tiempo compartido juntos</h2>
+            <div class="tiempo">
+                <div class="bloque-tiempo">
+                    <span class="numero" id="dias">0</span>
+                    <span class="etiqueta">Días</span>
+                </div>
+                <div class="bloque-tiempo">
+                    <span class="numero" id="horas">0</span>
+                    <span class="etiqueta">Horas</span>
+                </div>
+                <div class="bloque-tiempo">
+                    <span class="numero" id="minutos">0</span>
+                    <span class="etiqueta">Minutos</span>
+                </div>
+                <div class="bloque-tiempo">
+                    <span class="numero" id="segundos">0</span>
+                    <span class="etiqueta">Segundos</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Carta romántica -->
+        <section class="seccion">
+            <h2>💌 Para ti, mi amor</h2>
+            <div class="carta">
+                <p>Querida <strong>Day</strong>, mi cachetoncita hermosa, mi niña consentida, mi pastelito dulce, mi princesa y todo lo más bonito que existe en mi vida:</p>
+                <br>
+                <p>Hoy cumplimos dos meses de estar juntos, dos meses llenos de amor, palabras bonitas, risas y momentos que aunque han sido a distancia, se han convertido en lo más especial de mi corazón. 💖</p>
+                <p>A veces la distancia parece mucha, pero mi amor por ti es más grande que cualquier kilometro que nos separe. Cada día que pasa me enamoro más de ti, de tu voz, de tu sonrisa, de tu forma de ser tan tierna y especial. Eres lo primero que pienso al despertar y lo último que recuerdo antes de dormir.</p>
+                <p>Gracias por elegirme, por darme la oportunidad de conocerte y de quererte tanto. Prometo cuidar de tu corazón, esperarte y hacerte sentir amada cada segundo hasta que podamos estar juntos sin tener que despedirnos.</p>
+                <p>Eres mi persona favorita, mi alegría y mi destino. Te amo con todo mi ser, hoy y siempre.</p>
+                <p class="firma">— Con todo mi amor, tu persona que te adora ❤️</p>
+            </div>
+        </section>
+
+        <!-- Razones por las que te amo -->
+        <section class="seccion">
+            <h2>🥰 Razones por las que te amo, mi princesa</h2>
+            <ul class="razones">
+                <li>Por tu sonrisa que ilumina mis días enteros</li>
+                <li>Por ser tan tierna y dulce, mi cachetoncita amada</li>
+                <li>Por hacerme sentir especial incluso desde lejos</li>
+                <li>Por tu voz, que es mi melodía favorita</li>
+                <li>Porque eres hermosa por fuera y mucho más por dentro</li>
+                <li>Porque me haces mejor persona y me inspiras a ser feliz</li>
+                <li>Porque eres mi niña, mi vida y mi todo</li>
+                <li>Porque cada día a tu lado vale la pena, sin importar la distancia</li>
+                <li>Porque tienes un corazón noble y lleno de bondad</li>
+                <li>Porque simplemente eres TÚ, y eso me hace inmensamente feliz</li>
+            </ul>
+        </section>
+
+        <!-- Canción especial -->
+        <section class="seccion cancion">
+            <h2>🎵 Nuestra canción especial</h2>
+            <p>Esta canción me recuerda a ti, mi pastelito hermosa...</p>
+            <button class="boton-cancion" onclick="alert('🎶 Algo Mágico - Raw Alejandro 🎶\n\n♪ Tú tienes algo mágico que me atrapó... ♪\n♪ Desde el primer momento en que te miré... ♪\n♪ Supe que eras tú... ♪')">
+                🎧 Escuchar "Algo Mágico"
+            </button>
+            <p class="nota-cancion">— Raw Alejandro ✨</p>
+        </section>
+
+        <!-- Mensaje final sorpresa -->
+        <section class="sorpresa">
+            <h2>💖 Un mensaje final para ti 💖</h2>
+            <div class="emoji-grande">💍💕💐</div>
+            <p>Mi amada Day:</p>
+            <p>No importa cuántos kilometros nos separen, mi corazón siempre estará contigo.</p>
+            <p>Gracias por estos dos meses tan maravillosos. Prometo que vendrán muchos más, llenos de amor, paciencia y esperanza hasta que por fin podamos darnos ese abrazo que tanto anhelamos.</p>
+            <p><strong>Te amo, mi cachetoncita, mi niña, mi pastelito, mi princesa y mi amor eterno.</strong></p>
+            <p>¡Felices 2 meses! 🎉❤️</p>
+            <p style="margin-top: 20px; font-weight: bold;">Te espero pronto, porque lo nuestro es ALGO MÁGICO ✨</p>
+        </section>
+
+    </div>
+
+    <!-- Script del contador -->
+    <script>
+        const fechaInicio = new Date('2026-06-27T00:00:00');
+
+        function actualizarContador() {
+            const ahora = new Date();
+            let diferencia = ahora - fechaInicio;
+
+            const segundos = Math.floor((diferencia / 1000) % 60);
+            const minutos = Math.floor((diferencia / 1000 / 60) % 60);
+            const horas = Math.floor((diferencia / 1000 / 60 / 60) % 24);
+            const dias = Math.floor(diferencia / 1000 / 60 / 60 / 24);
+
+            document.getElementById('dias').textContent = dias;
+            document.getElementById('horas').textContent = horas;
+            document.getElementById('minutos').textContent = minutos;
+            document.getElementById('segundos').textContent = segundos;
+        }
+
+        actualizarContador();
+        setInterval(actualizarContador, 1000);
+    </script>
+
+</body>
+</html>
